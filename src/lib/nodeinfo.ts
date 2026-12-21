@@ -7,6 +7,7 @@
  */
 
 import { normalizeURL } from "@lib/url";
+import pkg from "@pkg" with { type: "json" };
 
 interface NodeInfoList {
 	links: {
@@ -24,6 +25,8 @@ interface NodeInfo {
 	[key: string]: unknown;
 }
 
+const USER_AGENT = `Share2Fedi/${pkg.version} (+https://github.com/kytta/share2fedi)`;
+
 export const getSoftwareName = async (
 	domain: string,
 ): Promise<string | undefined> => {
@@ -34,7 +37,9 @@ export const getSoftwareName = async (
 
 	let nodeInfoList: NodeInfoList;
 	try {
-		const nodeInfoListResponse = await fetch(nodeInfoListUrl);
+		const nodeInfoListResponse = await fetch(nodeInfoListUrl, {
+			headers: { "User-Agent": USER_AGENT },
+		});
 		nodeInfoList = await nodeInfoListResponse.json();
 	} catch (error) {
 		console.error("Could not fetch '.well-known/nodeinfo':", error);
@@ -47,7 +52,9 @@ export const getSoftwareName = async (
 				link.rel,
 			)
 		) {
-			const nodeInfoResponse = await fetch(link.href);
+			const nodeInfoResponse = await fetch(link.href, {
+				headers: { "User-Agent": USER_AGENT },
+			});
 			const nodeInfo = (await nodeInfoResponse.json()) as NodeInfo;
 
 			return nodeInfo.software.name;
