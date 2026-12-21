@@ -52,9 +52,9 @@
 		"prettier": "^3.6.2",
 		"prettier-plugin-astro": "^1.0.0",
 		"sharp": "^0.35.5",
-		"stylelint": "^17.6.0",
+		"stylelint": "^18.0.0",
 		"stylelint-config-html": "^2.0.0",
-		"stylelint-config-standard": "^40.0.0",
+		"stylelint-config-standard": "^41.0.0",
 		"svgo": "^4.1.0",
 		"typescript": "^6.0.3",
 		"typescript-eslint": "^8.69.0"
