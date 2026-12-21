@@ -17,7 +17,8 @@
 			"@pages/*": ["src/pages/*"],
 			"@lib/*": ["src/lib/*"],
 			"@stores/*": ["src/stores/*"],
-			"@styles/*": ["src/styles/*"]
+			"@styles/*": ["src/styles/*"],
+			"@pkg": ["package.json"]
 		}
 	}
 }
