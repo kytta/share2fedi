@@ -8,7 +8,6 @@
 	"include": [".astro/types.d.ts", "**/*"],
 	"exclude": ["dist"],
 	"compilerOptions": {
-		"baseUrl": ".",
 		"paths": {
 			"$actions/*": ["./src/actions/*"],
 			"$components/*": ["./src/components/*"],
