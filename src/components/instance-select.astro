@@ -105,8 +105,8 @@ const { instance, errors } = Astro.props;
 </style>
 
 <script>
-	import { getUrlDomain, normalizeURL } from "@lib/url";
-	import { $savedInstances, save } from "@stores/saved-instances";
+	import { getUrlDomain, normalizeURL } from "$lib/url";
+	import { $savedInstances, save } from "$stores/saved-instances";
 
 	const instanceElement = document.querySelector(
 		"#instance",

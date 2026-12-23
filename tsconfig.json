@@ -8,17 +8,15 @@
 	"include": [".astro/types.d.ts", "**/*"],
 	"exclude": ["dist"],
 	"compilerOptions": {
-		"baseUrl": ".",
 		"paths": {
-			"@actions/*": ["src/actions/*"],
-			"@components/*": ["src/components/*"],
-			"@i18n/*": ["src/i18n/*"],
-			"@layouts/*": ["src/layouts/*"],
-			"@pages/*": ["src/pages/*"],
-			"@lib/*": ["src/lib/*"],
-			"@stores/*": ["src/stores/*"],
-			"@styles/*": ["src/styles/*"],
-			"@pkg": ["package.json"]
+			"$actions/*": ["./src/actions/*"],
+			"$components/*": ["./src/components/*"],
+			"$i18n/*": ["./src/i18n/*"],
+			"$layouts/*": ["./src/layouts/*"],
+			"$lib/*": ["./src/lib/*"],
+			"$stores/*": ["./src/stores/*"],
+			"$styles/*": ["./src/styles/*"],
+			"$pkg": ["./package.json"]
 		}
 	}
 }
