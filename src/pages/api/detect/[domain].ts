@@ -9,7 +9,7 @@
 import type { APIRoute } from "astro";
 import { actions } from "astro:actions";
 
-import { error, json } from "@lib/response";
+import { error, json } from "$lib/response";
 
 export const GET: APIRoute = async ({ params, callAction }) => {
 	const domain = params.domain as string;

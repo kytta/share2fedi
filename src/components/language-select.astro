@@ -6,7 +6,7 @@
  * SPDX-FileCopyrightText: © 2023 Nikita Karamov <me@kytta.dev>
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { languages } from "@i18n/translations";
+import { languages } from "$i18n/translations";
 
 const initialLanguage = "en";
 ---
@@ -31,9 +31,8 @@ const initialLanguage = "en";
 </label>
 
 <script>
-	import { findBestLanguage } from "@i18n/engine";
-	import { applyTranslations } from "@i18n/engine";
-	import { $locale } from "@stores/i18n";
+	import { applyTranslations, findBestLanguage } from "$i18n/engine";
+	import { $locale } from "$stores/i18n";
 
 	const select: HTMLSelectElement = document.querySelector("#language")!;
 

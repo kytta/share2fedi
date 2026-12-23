@@ -6,8 +6,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { normalizeURL } from "@lib/url";
-import pkg from "@pkg" with { type: "json" };
+import { normalizeURL } from "$lib/url";
+import pkg from "$pkg" with { type: "json" };
 
 interface NodeInfoList {
 	links: {

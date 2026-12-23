@@ -9,8 +9,8 @@
 import { defineAction, ActionError } from "astro:actions";
 import { z } from "astro/zod";
 
-import { getSoftwareName } from "@lib/nodeinfo";
-import { type ProjectPublishConfig, supportedProjects } from "@lib/project";
+import { getSoftwareName } from "$lib/nodeinfo";
+import { type ProjectPublishConfig, supportedProjects } from "$lib/project";
 
 export type Detection = ProjectPublishConfig & {
 	domain: string;

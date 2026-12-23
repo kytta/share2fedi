@@ -7,7 +7,7 @@
  */
 
 import type { APIRoute } from "astro";
-import { json } from "@lib/response";
+import { json } from "$lib/response";
 
 export const GET: APIRoute = async () => {
 	return json([], 200, {
