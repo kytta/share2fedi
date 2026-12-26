@@ -42,6 +42,9 @@ SPDX-License-Identifier = "CC0-1.0"
 
 # generated files
 [[annotations]]
-path = ["pnpm-lock.yaml"]
+path = [
+  "pnpm-lock.yaml",
+  ".github/workflows/actions.lock",
+]
 SPDX-FileCopyrightText = "2023 Nikita Karamov <me@kytta.dev>"
 SPDX-License-Identifier = "CC0-1.0"
