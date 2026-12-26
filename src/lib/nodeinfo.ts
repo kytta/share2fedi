@@ -9,7 +9,7 @@
 import { normalizeURL } from "$lib/url";
 import pkg from "$pkg" with { type: "json" };
 
-interface NodeInfoList {
+interface JsonResourceDescriptor {
 	links: {
 		rel: string;
 		href: string;
@@ -30,23 +30,20 @@ const USER_AGENT = `Share2Fedi/${pkg.version} (+https://github.com/kytta/share2f
 export const getSoftwareName = async (
 	domain: string,
 ): Promise<string | undefined> => {
-	const nodeInfoListUrl = new URL(
-		"/.well-known/nodeinfo",
-		normalizeURL(domain),
-	);
+	const jrdUrl = new URL("/.well-known/nodeinfo", normalizeURL(domain));
 
-	let nodeInfoList: NodeInfoList;
+	let jrd: JsonResourceDescriptor;
 	try {
-		const nodeInfoListResponse = await fetch(nodeInfoListUrl, {
+		const jrdResponse = await fetch(jrdUrl, {
 			headers: { "User-Agent": USER_AGENT },
 		});
-		nodeInfoList = await nodeInfoListResponse.json();
+		jrd = await jrdResponse.json();
 	} catch (error) {
 		console.error("Could not fetch '.well-known/nodeinfo':", error);
 		return undefined;
 	}
 
-	for (const link of nodeInfoList.links) {
+	for (const link of jrd.links) {
 		if (
 			/^http:\/\/nodeinfo\.diaspora\.software\/ns\/schema\/(1\.0|1\.1|2\.0|2\.1)/.test(
 				link.rel,
