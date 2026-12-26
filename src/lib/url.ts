@@ -31,5 +31,5 @@ export const getUrlDomain = (url: string | URL): string => {
 		}
 	}
 
-	return new URL(url).host;
+	return new URL(url).hostname;
 };
